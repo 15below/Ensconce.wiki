@@ -60,4 +60,9 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                                after config and before deployment.
 ```
 
+A lot of Ensconce revolves around substituting environment specific variables into paths, config files, configuration strings and pretty much everywhere else you can think of. So before you go any further it's worth understanding both:
+
+* [[structure.xml]] files (where the environment configuration comes from)
+* [[Tag substitution]]
+
 There are some common usage scenarios in the side bar to get you started.

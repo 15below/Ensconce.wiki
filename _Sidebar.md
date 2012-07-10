@@ -1,3 +1,8 @@
+The Basics:
+* [[Home]]
+* [[structure.xml]]
+* [[Tag substitution]]
+
 Common usage scenarios:
 
 * [[Deploy an app with environment dependent app.config]]
