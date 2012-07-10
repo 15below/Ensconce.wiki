@@ -6,7 +6,7 @@ The basics
 
 Ensconce can be run in one of two ways: directly as a command line executable, and via a Powershell helper function included in deployHelp.ps1
 
-At 15below we generally use the second method, partly because the deployment of many components require operations outside of Ensconce's remit (setting up IIS websites, etc) and partly because we use (Octopus Deploy)[http://octopusdeploy.com] as our transfer mechanism to the server - and by default it runs deploy.ps1 on arrival. This is also why Ensconce comes packaged with a deploy.ps1 script itself.
+At 15below we generally use the second method, partly because the deployment of many components require operations outside of Ensconce's remit (setting up IIS websites, etc) and partly because we use [Octopus Deploy](http://octopusdeploy.com) as our transfer mechanism to the server - and by default it runs deploy.ps1 on arrival. This is also why Ensconce comes packaged with a deploy.ps1 script itself.
 
 Running Ensconce --help via either method gets you the following:
 
