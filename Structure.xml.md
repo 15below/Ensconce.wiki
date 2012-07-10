@@ -25,6 +25,13 @@ It looks something like this:
         <Property name="avalue">idvalue</Property>
       </Properties>
     </PropertyGroup>
+    <PropertyGroup identity="myOtherId">
+      <Label>GDS</Label>
+      <Properties>
+        <Property name="IsSys">SYS</Property>
+        <Property name="avalue">idvalue2</Property>
+      </Properties>
+    </PropertyGroup>
   </PropertyGroups>
   <DbLogins>
     <DbLogin>
