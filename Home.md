@@ -10,8 +10,7 @@ At 15below we generally use the second method, partly because the deployment of 
 
 Running Ensconce --help via either method gets you the following:
 
-`
-Configuration update console wrapper. See https://github.com/15below/Ensconce for details.
+`Configuration update console wrapper. See https://github.com/15below/Ensconce for details.
   -i, --stdin                Read template string from StdIn
   -h, --help                 Show this message and exit
   -w, --webservice=VALUE
@@ -57,8 +56,7 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
       --treatAsTemplateFilter=VALUE
                              File filter for files in the deploy from directory
                                to treat as templates. These will be updated
-                               after config and before deployment.
-`
+                               after config and before deployment.`
 
 Let's explore some common usage scenarios:
 
