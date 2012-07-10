@@ -1,0 +1,55 @@
+The basic idea
+--------------
+
+If you have a string which will change between environments, Ensconce can update it for you.
+
+* In a config file? Set up a [[substitutions.xml]] file with the changes you need.
+* In every .myFileExtension file in your source directory? Use the --treatAsTemplateFilter *.myFileExtension option.
+* In paths and database connection strings? Ensconce does this by default.
+
+If Ensconce knows that a string needs to be rendered, it will look for brace delimited tags (`{{ likeThis }}`) and attempt to substitute in values from the loaded data dictionary (see [[structure.xml]]). The underlying library used is [NDjango](http://ndjango.org/index.php?title=NDjango_Home), Ensconce supports the use of all of the default filters and tags.
+
+So, assume that you've got the follow environment variables set, and you load the example [[structure.xml]] file.
+
+* ClientCode = NUC
+* Environment = LOC
+* AnExtraValue = SomeThingElse
+
+Straight Forward Examples
+-------------------------
+
+* `"{{ ClientCode }}-{{ Environment }}"` => `"NUC-LOC"` (notice environment ClientCode takes priority over the one from the structure.xml)
+* `"Is this a Sys? {{ IsSys }}"` => `"Is this a Sys? notSYS"`
+
+The Database Login Special Case
+-------------------------------
+
+Values from the DbLogins section of the structure.xml are available via a special syntax to allow grouping a database user, default database and password together.
+
+* `"The config user connects to the {{ DbLogins.config.DefaultDb }} database"` => `"The config user connects to the master database"`
+* `"Data Source={{ QueueAppServer }};Initial Catalog={{ DbLogins.AUDIT.DefaultDb }};User Id={{ DbLogins.AUDIT.Username }};Password={{ DbLogins.AUDIT.Password }};"` => `"Data Source=ToBeOverriddenAsEnv;Initial Catalog=NUC-LOC-AUDIT;User Id=NUC-LOC-AUDIT;Password=AnotherNotAPassword;"` (This works because DbLogins will ignore "{{ ClientCode }}-{{ Environment }}-" on the front of a username when trying to locate them in the structure file)
+
+The Specific Instance Special Case
+----------------------------------
+
+If the environment variable `InstanceName` is set, values given in the structure.xml file in a property group with an identity attribute that matches will take precedence over other variables of the same name. Assuming env:\InstanceName = "myId":
+
+* `"Is this a Sys for {{ InstanceName }}? {{ IsSys }}"` => `"Is this a Sys for myId? SYS"`
+
+Playing with Django
+-------------------
+
+Django filters and blocks are allowed:
+
+* `"{% if AnExtraValue == "SomeThingElse" %}Boo!{% endif %}"` => `"Boo!"`
+* `"{% if AnExtraValue == "NotSomeThingElse" %}Boo!{% endif %}"` => `""`
+* `"{{ AnExtraValue|lower }}"` => `"somethingelse"`
+
+Looping Over Multiple Instances
+-------------------------------
+
+Sometimes an application or service will need to know information about all of the other applications of a certain type. This is where labels on property groups come in. Each label on a property group creates a list of 'instances' that can be looped over:
+
+* `"{% for instance in GDS %}{{ instance.identity }}+{{ instance.avalue }};{% endfor %}"` => `"myId+idvalue;myOtherId+idvalue2;"`
+
+Does that all make sense? Well done - time to move onto the example use cases...
