@@ -62,4 +62,3 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
 
 Let's explore some common usage scenarios:
 
-* [
