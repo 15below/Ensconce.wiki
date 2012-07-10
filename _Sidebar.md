@@ -5,6 +5,7 @@ The Basics:
 
 Common usage scenarios:
 
+* [[The example environment]]
 * [[Deploy an app with environment dependent app.config]]
 * [[Deploy a Topshelf Windows service]]
 * [[Deploy a website on IIS]]
