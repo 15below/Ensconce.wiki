@@ -3,7 +3,7 @@ The basic idea
 
 If you have a string which will change between environments, Ensconce can update it for you.
 
-* In a config file? Set up a [[substitutions.xml]] file with the changes you need.
+* In an xml file? Set up a [[substitutions.xml]] file with the changes you need.
 * In every .myFileExtension file in your source directory? Use the --treatAsTemplateFilter *.myFileExtension option.
 * In paths and database connection strings? Ensconce does this by default.
 
