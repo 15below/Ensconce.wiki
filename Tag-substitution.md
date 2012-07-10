@@ -7,7 +7,7 @@ If you have a string which will change between environments, Ensconce can update
 * In every .myFileExtension file in your source directory? Use the --treatAsTemplateFilter *.myFileExtension option.
 * In paths and database connection strings? Ensconce does this by default.
 
-If Ensconce knows that a string needs to be rendered, it will look for brace delimited tags (`{{ likeThis }}`) and attempt to substitute in values from the loaded data dictionary (see [[structure.xml]]). The underlying library used is [NDjango](http://ndjango.org/index.php?title=NDjango_Home), Ensconce supports the use of all of the default filters and tags.
+If Ensconce knows that a string needs to be rendered, it will look for brace delimited tags (`{{ likeThis }}`) and attempt to substitute in values from the loaded data dictionary (see [[structure.xml]]). The underlying library used is [NDjango](http://ndjango.org/index.php?title=NDjango_Home), and Ensconce supports the use of all of the default filters and tags.
 
 So, assume that you've got the follow environment variables set, and you load the example [[structure.xml]] file.
 
