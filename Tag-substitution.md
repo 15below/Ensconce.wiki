@@ -11,9 +11,9 @@ If Ensconce knows that a string needs to be rendered, it will look for brace del
 
 So, assume that you've got the follow environment variables set, and you load the example [[structure.xml]] file.
 
-* ClientCode = NUC
-* Environment = LOC
-* AnExtraValue = SomeThingElse
+* env:\ClientCode = NUC
+* env:\Environment = LOC
+* env:\AnExtraValue = SomeThingElse
 
 Straight Forward Examples
 -------------------------
