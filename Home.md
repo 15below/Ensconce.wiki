@@ -60,5 +60,4 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                                after config and before deployment.
 ```
 
-Let's explore some common usage scenarios:
-
+There are some common usage scenarios in the side bar to get you started.
