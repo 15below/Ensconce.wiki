@@ -28,6 +28,7 @@ Values from the DbLogins section of the structure.xml are available via a specia
 
 * `"The config user connects to the {{ DbLogins.config.DefaultDb }} database"` => `"The config user connects to the master database"`
 * `"Data Source={{ QueueAppServer }};Initial Catalog={{ DbLogins.AUDIT.DefaultDb }};User Id={{ DbLogins.AUDIT.Username }};Password={{ DbLogins.AUDIT.Password }};"` => `"Data Source=ToBeOverriddenAsEnv;Initial Catalog=NUC-LOC-AUDIT;User Id=NUC-LOC-AUDIT;Password=AnotherNotAPassword;"` (This works because DbLogins will ignore "{{ ClientCode }}-{{ Environment }}-" on the front of a username when trying to locate them in the structure file)
+* `"{{ DbLogins.AUDIT.ConnectionString }}"` => `"Data Source=ToBeOverriddenAsEnv;Initial Catalog=NUC-LOC-AUDIT;User Id=NUC-LOC-AUDIT;Password=AnotherNotAPassword;"` (The ConnectionString option will only work if manually set, or the DbServer property is populated. Form if auto generated is as above, with Data Source set to the value of DbServer)
 
 The Specific Instance Special Case
 ----------------------------------
