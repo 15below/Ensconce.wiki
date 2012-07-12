@@ -12,6 +12,7 @@ It looks something like this:
   <Properties>
     <Property name="ClientDomain">{{ ClientCode }}.{{ Environment }}.example.com</Property>
     <Property name="QueueAppServer">ToBeOverriddenAsEnv</Property>
+    <Property name="DbServer">DatabaseAddress</Property>
     <Property name="DbEncoded">Not a real value</Property>
     <Property name="DbUser">SomeUserName</Property>
     <Property name="DbPassword">NotAPassword</Property>
