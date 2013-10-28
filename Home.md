@@ -28,6 +28,10 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                                default="substitutions.xml")
   -x, --finalisePath         NOTE! Will ignore all other options except
                                webservice
+      --scanDirForChanges=VALUE
+                             Scan a directory for any un-finalised changes in
+                               the directory hierarchy. If changes are detected,
+                                Ensconce will return an error code.
   -d, --databaseName=VALUE   The name of the database to be deployed, assumes
                                that the process is running on the destination
                                server. Requires the deployFrom option. Can
