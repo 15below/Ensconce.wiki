@@ -45,6 +45,8 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                                the RoundhousE version table. If not provided
                                defaults to an empty string. NOTE! Ignored if
                                databaseName is not provided.
+  --roundhouseOutputPath=VALUE
+                             Specify a directory for RoundhousE to store SQL files. Defaults to E:\RH\
   -t, --deployTo=VALUE       Path to deploy to. Required for the finalisePath
                                and copyToPath options, multiple values can be
                                specified.
