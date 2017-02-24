@@ -1,1 +1,0 @@
-[Chris' blog post on the Powershell scripts we're using for this.](http://blythmeister.wordpress.com/2012/07/14/auto-deploy-to-iis-using-powershell/)
