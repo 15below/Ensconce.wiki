@@ -14,24 +14,12 @@ Running Ensconce --help via either method gets you the following:
 Configuration update console wrapper. See https://github.com/15below/Ensconce for details.
   -i, --stdin                Read template string from StdIn
   -h, --help                 Show this message and exit
-  -w, --webservice=VALUE
-                             NOTE! Ignored if env:/FixedStructure is true. Url
-                               of webservice to retrieve a structure.xml file
-                               from (can be tagged with environment variables,
-                               default="{{ DeployService }}{{ ClientCode }}/{{
-                               Environment }}")
-      --fixedPath=VALUE      NOTE! Ignored if env:/FixedStructure is false.
-                               Override path to structure.xml relative to
-                               executable (default="structure.xml")
+      --fixedPath=VALUE      Override path to structure.xml relative to
+                               executable (default="D:\FixedStructure\structure.
+                               xml")
   -s, --substitutionPath=VALUE
                              Path to substition file, relative to executable. (
                                default="substitutions.xml")
-  -x, --finalisePath         NOTE! Will ignore all other options except
-                               webservice
-      --scanDirForChanges=VALUE
-                             Scan a directory for any un-finalised changes in
-                               the directory hierarchy. If changes are detected,
-                                Ensconce will return an error code.
   -d, --databaseName=VALUE   The name of the database to be deployed, assumes
                                that the process is running on the destination
                                server. Requires the deployFrom option. Can
@@ -45,8 +33,6 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                                the RoundhousE version table. If not provided
                                defaults to an empty string. NOTE! Ignored if
                                databaseName is not provided.
-  --roundhouseOutputPath=VALUE
-                             Specify a directory for RoundhousE to store SQL files. Defaults to E:\RH\
   -t, --deployTo=VALUE       Path to deploy to. Required for the finalisePath
                                and copyToPath options, multiple values can be
                                specified.
@@ -64,6 +50,67 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                              File filter for files in the deploy from directory
                                to treat as templates. These will be updated
                                after config and before deployment.
+      --warnOnOneTimeScriptChanges=VALUE
+                             If one-time-scripts have had changes, only treat
+                               them as warnings, not as errors. Defaults to
+                               False.
+      --withTransaction=VALUE
+                             Execute RoundhousE in transactional mode. Defaults
+                               to True.
+      --roundhouseOutputPath=VALUE
+                             Specify a directory for RoundhousE to store SQL
+                               files. Defaults to E:\RH\
+      --dropDatabase         Drop database, useful if you need to test
+                               installations on a fresh database or need
+                               control of databases for performance/load tests.
+      --dropDatabaseConfirm  Drop database Confirmation, used to confirm that
+                               database is to be dropped (for safety)
+      --dr, --deployReports  Deploy Reporting service reports. See
+                               reportVariable help for example usage.
+      --drr, --deployReportingRole
+                             Deploy Reporting service role for User. See
+                               reportVariable help for example usage.
+      --rsv, --reportVariable=VALUE
+                             Deploy either reports (.rdl files) or add a role
+                               to a local/domain user.
+
+                               Both options requires Reporting Service
+                               Variables (--rsv). multiple values can (and must)
+                                be specified.
+
+                               Example Usage:
+
+                               # Deploy Reports
+                                --dr
+                                --rsv reportingServicesUrl=http://
+                               reportingservices.yourserver.com:80/ReportServer_
+                               INSTANCE/ReportService2010.asmx
+                                --rsv networkDomain=DOMAIN
+                                --rsv networkLogin=USER
+                                --rsv networkPassword=PASSWORD
+
+                                --rsv parentFolder=PARENT_FOLDER
+                                --rsv subFolder=SUB_FOLDER
+                                --rsv dataSourceName=DATA-SOURCE-NAME
+                                --rsv dataSourceConnectionString=Data Source=(
+                               local);Initial Catalog=DATABASE01
+                                --rsv dataSourceUserName=DBUSER1
+                                --rsv dataSourcePassword=DBPASSWORD1
+                                --rsv reportSourceFolder=C:\TEMP\PATH_TO_
+                               REPORTS\SUB_FOLDER
+
+                               # Deploy Reporting Role for User
+                                --drr
+                                --rsv reportingServicesUrl=http://
+                               reportingservices.yourserver.com:80/ReportServer_
+                               INSTANCE/ReportService2010.asmx
+                                --rsv networkDomain=DOMAIN
+                                --rsv networkLogin=USER
+                                --rsv networkPassword=PASSWORD
+
+                                --rsv itemPath=/PARENT_FOLDER
+                                --rsv reportingUserToAddRoleFor=DOMAIN\USER
+                                --rsv reportingRoleToAdd="Content Manager"
 ```
 
 A lot of Ensconce revolves around substituting environment specific variables into paths, config files, configuration strings and pretty much everywhere else you can think of. So before you go any further it's worth understanding both:
