@@ -54,3 +54,9 @@ Sometimes an application or service will need to know information about all of t
 * `"{% for instance in GDS %}{{ instance.identity }}+{{ instance.avalue }};{% endfor %}"` => `"myId+idvalue;myOtherId+idvalue2;"`
 
 Does that all make sense? Well done - time to move onto the example use cases...
+
+Valid Template Tags
+-------------------
+
+The version of ndajngo was a port of version 1.8 of django.
+The docs for django can be found here: https://docs.djangoproject.com/en/1.8/ref/templates/builtins/#built-in-template-tags-and-filters
