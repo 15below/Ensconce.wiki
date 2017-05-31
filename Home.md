@@ -117,5 +117,3 @@ A lot of Ensconce revolves around substituting environment specific variables in
 
 * [[structure.xml]] files (where the environment configuration comes from)
 * [[Tag substitution]]
-
-After that there are some common usage scenarios in the side bar to get you started.
