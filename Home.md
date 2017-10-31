@@ -111,6 +111,12 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                                 --rsv itemPath=/PARENT_FOLDER
                                 --rsv reportingUserToAddRoleFor=DOMAIN\USER
                                 --rsv reportingRoleToAdd="Content Manager"
+      --dictionaryPostUrl=VALUE
+                             Specify a url to post the tag directory to (as
+                               JSON)
+      --dictionarySavePath=VALUE
+                             Specify a file to save the tag directory to (as
+                               JSON)
 ```
 
 A lot of Ensconce revolves around substituting environment specific variables into paths, config files, configuration strings and pretty much everywhere else you can think of. So before you go any further it's worth understanding both:
