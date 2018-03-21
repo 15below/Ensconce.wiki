@@ -42,9 +42,21 @@ Playing with Django
 
 Django filters and blocks are allowed:
 
-* `"{% if AnExtraValue == "SomeThingElse" %}Boo!{% endif %}"` => `"Boo!"`
-* `"{% if AnExtraValue == "NotSomeThingElse" %}Boo!{% endif %}"` => `""`
-* `"{{ AnExtraValue|lower }}"` => `"somethingelse"`
+* `"{% if Value == "One" %}Boo!{% endif %}"` => `"Boo!"`
+* `"{% if Value == "Two" %}Boo!{% endif %}"` => `""`
+* `"{% if Value == "Two" %}Boo!{% else %}Raarr!{% endif %}"` => `"Raaarr!"`
+* `"{% if Value == "One" && AnotherValue == "A" %}Raaarr!{% endif %}"` => `"Raaarr!"`
+* `"{% if Value == "One" %}Boo!{% elif AnotherValue == "A" %}Raaarr!{% endif %}"` => `"Boo!"`
+* `"{% if Value == "Two" %}Boo!{% elif AnotherValue == "A" %}Raaarr!{% endif %}"` => `"Raaarr!"`
+* `"{{ Value|lower }}"` => `"one"`
+* `"{{ NonExistantValue|exists }}"` => `"False"`
+* `"{{ NonExistantValue|empty }}"` => `"True"`
+* `"{{ NonExistantValue|default:'Three' }}"` => `"Three"`
+* `"{{ NonExistantValue|default:'Three'|lower }}"` => `"three"`
+* `"{{ Url|startsWith:'http://' }}"` => `"True"`
+* `"{{ FilePath|endsWith:'.xml' }}"` => `"True"`
+* `"{{ FilePath|contains:'name' }}"` => `"True"`
+* `"{{ EncryptedValue|decrypt:'MyCertificate' }}"` => `"secret-password"`
 
 Looping Over Multiple Instances
 -------------------------------
