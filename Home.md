@@ -43,7 +43,7 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                                the same name
   -r, --replace              Replace the current contents of the deployTo
                                directories
-  -u, --updateConfig         Update config
+  -u, --updateConfig         Update config using substitution file
   -q, --quiet                Turn off logging output (default=False, but always
                                True if -i set)
       --treatAsTemplateFilter=VALUE
@@ -121,5 +121,5 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
 
 A lot of Ensconce revolves around substituting environment specific variables into paths, config files, configuration strings and pretty much everywhere else you can think of. So before you go any further it's worth understanding both:
 
-* [[structure.xml]] files (where the environment configuration comes from)
+* [[Structure.xml]] files (where the environment configuration comes from)
 * [[Tag substitution]]

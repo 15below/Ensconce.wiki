@@ -1,3 +1,4 @@
 * [[Home]]
-* [[structure.xml]]
+* [[Structure.xml]]
 * [[Tag substitution]]
+* [[Substitutions.xml]]
