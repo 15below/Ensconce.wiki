@@ -15,8 +15,7 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
   -i, --stdin                Read template string from StdIn
   -h, --help                 Show this message and exit
       --fixedPath=VALUE      Override path to structure.xml relative to
-                               executable (default="D:\FixedStructure\structure.
-                               xml")
+                               executable (default="Env:\FixedPath")
   -s, --substitutionPath=VALUE
                              Path to substition file, relative to executable. (
                                default="substitutions.xml")
@@ -33,17 +32,18 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
                                the RoundhousE version table. If not provided
                                defaults to an empty string. NOTE! Ignored if
                                databaseName is not provided.
-  -t, --deployTo=VALUE       Path to deploy to. Required for the finalisePath
-                               and copyToPath options, multiple values can be
-                               specified.
-  -f, --deployFrom=VALUE     Path to deploy from. Required for the copyTo and
-                               databaseName options
+  -t, --deployTo=VALUE       Path to deploy to. Required for the copyTo &
+                               replace option, multiple values can be specified.
+  -f, --deployFrom=VALUE     Path to deploy from. Required for the copyTo &
+                               replace and databaseName options
   -c, --copyTo               Add the contents of the deployFrom directory to
                                the deployTo directories, replacing files with
                                the same name
   -r, --replace              Replace the current contents of the deployTo
                                directories
-  -u, --updateConfig         Update config using substitution file
+  -u, --updateConfig         Update config
+      --ofc, --outputFailureContext
+                             Output Failure Context
   -q, --quiet                Turn off logging output (default=False, but always
                                True if -i set)
       --treatAsTemplateFilter=VALUE
@@ -117,6 +117,15 @@ Configuration update console wrapper. See https://github.com/15below/Ensconce fo
       --dictionarySavePath=VALUE
                              Specify a file to save the tag directory to (as
                                JSON)
+      --backupSource=VALUE   Specify the source directory of the backup,
+                               multiple values can be specified.  Required for
+                               the backup option
+      --backupDestination=VALUE
+                             Specify the destination file for the backup.
+                               Required for the backup option
+      --bo, --backupOverwrite
+                             Specify if the backup should overwrite an existing
+                               file
 ```
 
 A lot of Ensconce revolves around substituting environment specific variables into paths, config files, configuration strings and pretty much everywhere else you can think of. So before you go any further it's worth understanding both:
