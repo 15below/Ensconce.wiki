@@ -73,34 +73,34 @@ It looks something like this:
 
         <!-- New syntax as of Ensconce 1.1.0: -->
 
-        <Change type="AddChildContent" XPath="/root" ifNotExists="/root/testing">
+        <Change type="AddChildContent" xPath="/root" ifNotExists="/root/testing">
           <!-- Adds a testing node to the root node if it doesn't exist: -->
           <Content>
             <![CDATA[<testing/>]]>
           </Content>
         </Change>
 
-        <Change type="ReplacementContent" XPath="/root/testing">
+        <Change type="ReplacementContent" xPath="/root/testing">
           <!-- Replaces the contents of the testing node: -->
           <Content>
             <![CDATA[<test myAttr="before">value</test>]]>
           </Content>
         </Change>
 
-        <Change type="RemoveCurrentAttributes" XPath="/root/testing/test" />
+        <Change type="RemoveCurrentAttributes" xPath="/root/testing/test" />
 
-        <Change type="ChangeAttribute" XPath="/root/testing/test" attributeName="myAttr2" value="after"/>
+        <Change type="ChangeAttribute" xPath="/root/testing/test" attributeName="myAttr2" value="after"/>
 
-        <Change type="AppendAfter" XPath="/root/testing/test">
+        <Change type="AppendAfter" xPath="/root/testing/test">
           <Content>
             <![CDATA[<test myAttr="new">new-value</test>]]>
           </Content>
         </Change>
 
-        <Change type="ChangeAttribute" XPath="/root/testing/test[2]" attributeName="myAttr" value="new-after"/>
+        <Change type="ChangeAttribute" xPath="/root/testing/test[2]" attributeName="myAttr" value="new-after"/>
 
         <!-- Conditional change using the new 'if' attribute: -->
-        <Change type="ChangeAttribute" XPath="/root/value" attributeName="myAttr" value="after" if="Environment == 'INT'" />
+        <Change type="ChangeAttribute" xPath="/root/value" attributeName="myAttr" value="after" if="Environment == 'INT'" />
 
       </Changes>
     </File>
