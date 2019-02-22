@@ -99,6 +99,8 @@ It looks something like this:
 
         <Change type="ChangeAttribute" xPath="/root/testing/test[2]" attributeName="myAttr" value="new-after"/>
 
+        <Change type="ChangeValue" xPath="/root/testing" value="new-value"/>
+
         <!-- Conditional change using the new 'if' attribute: -->
         <Change type="ChangeAttribute" xPath="/root/value" attributeName="myAttr" value="after" if="Environment == 'INT'" />
 
