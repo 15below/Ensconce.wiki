@@ -23,6 +23,7 @@ It looks something like this:
         <Change>
           <!-- You can make multiple changes for a node: -->
           <XPath>/configuration/FifteenBelow.Config/application</XPath>
+          <AddAttribute attributeName="name">DF</AddAttribute>
           <ChangeAttribute attributeName="name">My Service {{ InstanceName|default:'DF' }}</ChangeAttribute>
           <ChangeAttribute attributeName="shortName">MYSVC-{{ InstanceName|default:'DF' }}</ChangeAttribute>
           <ChangeAttribute attributeName="emailFromAddress">myservice-{{ ClientCode }}-{{ Environment }}-system@15below.com</ChangeAttribute>
@@ -96,8 +97,10 @@ It looks something like this:
             <![CDATA[<test myAttr="new">new-value</test>]]>
           </Content>
         </Change>
+        
+        <Change type="AddAttribute" xPath="/root/testing/test[2]" attributeName="myNewAttr" value="new-attribute"/>
 
-        <Change type="ChangeAttribute" xPath="/root/testing/test[2]" attributeName="myAttr" value="new-after"/>
+        <Change type="ChangeAttribute" xPath="/root/testing/test[2]" attributeName="myNewAttr" value="updated-attribute"/>
 
         <Change type="ChangeValue" xPath="/root/testing" value="new-value"/>
 
