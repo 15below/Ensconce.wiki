@@ -46,8 +46,6 @@ Django filters and blocks are allowed:
 * `"{% if Value == "Two" %}Boo!{% endif %}"` => `""`
 * `"{% if Value == "Two" %}Boo!{% else %}Raarr!{% endif %}"` => `"Raaarr!"`
 * `"{% if Value == "One" && AnotherValue == "A" %}Raaarr!{% endif %}"` => `"Raaarr!"`
-* `"{% if Value == "One" %}Boo!{% elif AnotherValue == "A" %}Raaarr!{% endif %}"` => `"Boo!"`
-* `"{% if Value == "Two" %}Boo!{% elif AnotherValue == "A" %}Raaarr!{% endif %}"` => `"Raaarr!"`
 * `"{{ Value|lower }}"` => `"one"`
 * `"{{ NonExistantValue|exists }}"` => `"False"`
 * `"{{ NonExistantValue|empty }}"` => `"True"`
