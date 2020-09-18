@@ -115,6 +115,10 @@ It looks something like this:
       <ReplacementTemplate>D:\Services\MyService\Path.to.a.template.config</ReplacementTemplate>
     </File>
 
+    <File Filename="D:\Services\MyService\Path.to.a.json.file.json">
+      <Change type="ChangeValue" jsonPath="$.AppSettings.Environment" value="{{ Environment }}" />
+    </File>   
+
   </Files>
 </Root>
 ```
